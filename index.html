@@ -155,7 +155,7 @@
       <div class="row">
         <div class="contact-left">
           <h1>Contact Me</h1>
-          <p><i class="fa-solid fa-paper-plane"></i> mushtaqsaliq@gmail.com</p>
+          <p><i class="fa-solid fa-paper-plane"></i> <a href="mailto:mushtaqsaliq@gmail.com">mushtaqsaliq@gmail.com</a></p>
           <p><i class="fa-solid fa-phone"></i> 7889403325</p>
           <div class="social-icons">
             <a href="https://www.linkedin.com/in/saliq-naqash-4025a7215/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
@@ -228,8 +228,14 @@
         msg.textContent = "Message sent successfully. Thank you for reaching out!";
         form.reset();
       } catch (error) {
-        msg.textContent = error.message || "Your message could not be sent. Please try again.";
+        msg.textContent = `${error.message || "Your message could not be sent. Please try again."} `;
         msg.classList.add("error");
+        const subject = `Portfolio contact from ${form.elements.Name.value.trim()}`;
+        const body = `Name: ${form.elements.Name.value.trim()}\nEmail: ${form.elements.Email.value.trim()}\n\n${form.elements.Message.value.trim()}`;
+        const emailLink = document.createElement("a");
+        emailLink.href = `mailto:mushtaqsaliq@gmail.com?${new URLSearchParams({ subject, body })}`;
+        emailLink.textContent = "Email me directly";
+        msg.appendChild(emailLink);
       } finally {
         submitButton.disabled = false;
         submitButton.textContent = "Submit";

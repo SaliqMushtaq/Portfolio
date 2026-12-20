@@ -11,3 +11,5 @@ The contact form sends messages through the Vercel serverless endpoint in `api/c
 5. Redeploy after adding or changing environment variables.
 
 The API key is read only on the server and must never be added to client-side JavaScript or committed to the repository.
+
+If automatic email delivery is unavailable, the form displays a direct email link prefilled with the visitor's form details.
