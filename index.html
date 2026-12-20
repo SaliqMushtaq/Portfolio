@@ -164,13 +164,16 @@
           <a href="images/my-cv.pdf" download class="btn btn2">Download My Resume</a>
         </div>
         <div class="contact-right">
-          <form name="submit-to-google-sheet">
-            <input type="text" name="Name" placeholder="Your Name" required />
-            <input type="email" name="Email" placeholder="Your Email" required />
-            <textarea rows="5" name="Message" placeholder="Your Message"></textarea>
+          <form name="contact-form">
+            <label class="contact-honeypot" aria-hidden="true">Leave this field empty
+              <input type="text" name="company" tabindex="-1" autocomplete="off" />
+            </label>
+            <input type="text" name="Name" placeholder="Your Name" maxlength="100" required />
+            <input type="email" name="Email" placeholder="Your Email" maxlength="254" required />
+            <textarea rows="5" name="Message" placeholder="Your Message" maxlength="5000" required></textarea>
             <button type="submit" class="btn btn2">Submit</button>
           </form>
-          <span id="msg"></span>
+          <span id="msg" role="status" aria-live="polite"></span>
         </div>
       </div>
     </div>
@@ -198,18 +201,39 @@
       sidemenu.style.right = "-200px";
     }
 
-    const form = document.forms["submit-to-google-sheet"];
+    const form = document.forms["contact-form"];
     const msg = document.getElementById("msg");
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzASO5Ci9THVI-jOHV6uNSm2UKpEj2tvVMY-x98yOHMOskfcU2Wy_Ab4mCOv8G9f2iH/exec';
-    form.addEventListener("submit", (e) => {
+    const submitButton = form.querySelector('button[type="submit"]');
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      fetch(scriptURL, { method: "POST", body: new FormData(form) })
-        .then(() => {
-          msg.innerHTML = "Message sent successfully!";
-          setTimeout(() => (msg.innerHTML = ""), 5000);
-          form.reset();
-        })
-        .catch((error) => console.error("Error!", error.message));
+      msg.textContent = "";
+      msg.classList.remove("error");
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.elements.Name.value,
+            email: form.elements.Email.value,
+            message: form.elements.Message.value,
+            company: form.elements.company.value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Your message could not be sent. Please try again.");
+        }
+        msg.textContent = "Message sent successfully. Thank you for reaching out!";
+        form.reset();
+      } catch (error) {
+        msg.textContent = error.message || "Your message could not be sent. Please try again.";
+        msg.classList.add("error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit";
+      }
     });
   </script>
   <script src="https://unpkg.com/scrollreveal"></script>
