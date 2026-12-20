@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">FTP client-server system with DNS resolution</title>
+  <desc id="desc">A network architecture diagram showing a client resolving a server name through DNS before an FTP transfer over TCP.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11172b"/><stop offset="1" stop-color="#172c3c"/></linearGradient>
+    <linearGradient id="line" x2="1"><stop stop-color="#9a7aff"/><stop offset="1" stop-color="#4ddbb8"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#070b15" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="64" cy="59" r="112" fill="#886cff" opacity=".09"/>
+  <circle cx="562" cy="354" r="125" fill="#43d5b3" opacity=".07"/>
+  <rect x="28" y="24" width="544" height="352" rx="18" fill="#111a29" stroke="#36445a" filter="url(#shadow)"/>
+  <path d="M28 42a18 18 0 0 1 18-18h508a18 18 0 0 1 18 18v30H28z" fill="#1b2637"/>
+  <circle cx="49" cy="47" r="5" fill="#ff6b78"/><circle cx="67" cy="47" r="5" fill="#ffc45c"/><circle cx="85" cy="47" r="5" fill="#54d6a5"/>
+  <text x="111" y="52" fill="#ecf1ff" font-family="Arial,sans-serif" font-size="11" font-weight="700">NETWORK LAB</text>
+  <text x="433" y="52" fill="#9baac0" font-family="Arial,sans-serif" font-size="9">FTP · DNS · TCP/IP</text>
+  <text x="54" y="105" fill="#a89aff" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">CLIENT–SERVER ARCHITECTURE</text>
+  <text x="54" y="131" fill="#f2f5ff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Name resolution to file transfer</text>
+  <path d="M175 218h92m67 0h92" fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m258 212 9 6-9 6m70-12 9 6-9 6" fill="none" stroke="#85d9d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="165" width="121" height="112" rx="13" fill="#1b2a3e" stroke="#455577"/>
+  <rect x="86" y="184" width="57" height="36" rx="5" fill="#111a29" stroke="#8b9ac0" stroke-width="1.5"/>
+  <path d="M79 226h71l-7 8H86z" fill="#7888a7"/>
+  <text x="78" y="254" fill="#e8edfb" font-family="Arial,sans-serif" font-size="10" font-weight="700">FTP CLIENT</text>
+  <text x="71" y="268" fill="#9caac3" font-family="Arial,sans-serif" font-size="8">Request host name</text>
+  <rect x="267" y="165" width="67" height="112" rx="13" fill="#292443" stroke="#65558d"/>
+  <circle cx="301" cy="205" r="18" fill="none" stroke="#b5a2ff" stroke-width="1.8"/>
+  <path d="M283 205h36m-18-18c9 9 9 27 0 36m0-36c-9 9-9 27 0 36m-13-25h26m-26 14h26" fill="none" stroke="#b5a2ff" stroke-width="1.3"/>
+  <text x="277" y="250" fill="#eee9ff" font-family="Arial,sans-serif" font-size="9" font-weight="700">DNS SERVER</text>
+  <text x="279" y="264" fill="#b5a9d2" font-family="Arial,sans-serif" font-size="8">Resolve address</text>
+  <rect x="426" y="165" width="120" height="112" rx="13" fill="#1c3038" stroke="#41675f"/>
+  <rect x="456" y="181" width="60" height="17" rx="4" fill="#273f46" stroke="#69c8ae"/>
+  <rect x="456" y="204" width="60" height="17" rx="4" fill="#273f46" stroke="#69c8ae"/>
+  <rect x="456" y="227" width="60" height="17" rx="4" fill="#273f46" stroke="#69c8ae"/>
+  <circle cx="465" cy="189" r="2" fill="#79dfbd"/><circle cx="465" cy="212" r="2" fill="#79dfbd"/><circle cx="465" cy="235" r="2" fill="#79dfbd"/>
+  <text x="450" y="260" fill="#e5f5ef" font-family="Arial,sans-serif" font-size="9" font-weight="700">FTP SERVER</text>
+  <text x="452" y="272" fill="#9fc6b9" font-family="Arial,sans-serif" font-size="8">TCP connection</text>
+  <rect x="54" y="297" width="492" height="47" rx="10" fill="#1a2435" stroke="#303e52"/>
+  <circle cx="76" cy="320" r="10" fill="#302a53"/><text x="73" y="324" fill="#c3b4ff" font-family="Arial,sans-serif" font-size="9" font-weight="700">1</text>
+  <text x="94" y="324" fill="#d8deee" font-family="Arial,sans-serif" font-size="9">DNS lookup</text>
+  <path d="M177 320h30" stroke="#48556c" stroke-width="1.5"/>
+  <circle cx="226" cy="320" r="10" fill="#302a53"/><text x="223" y="324" fill="#c3b4ff" font-family="Arial,sans-serif" font-size="9" font-weight="700">2</text>
+  <text x="244" y="324" fill="#d8deee" font-family="Arial,sans-serif" font-size="9">TCP connect</text>
+  <path d="M331 320h30" stroke="#48556c" stroke-width="1.5"/>
+  <circle cx="380" cy="320" r="10" fill="#1d443d"/><text x="377" y="324" fill="#8ce5c5" font-family="Arial,sans-serif" font-size="9" font-weight="700">3</text>
+  <text x="398" y="324" fill="#d8deee" font-family="Arial,sans-serif" font-size="9">FTP file transfer</text>
+</svg>

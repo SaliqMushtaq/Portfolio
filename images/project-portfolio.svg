@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Personal portfolio website concept</title>
+  <desc id="desc">A polished developer portfolio landing page with an introduction, portrait monogram, and featured work.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17121d"/><stop offset="1" stop-color="#251629"/></linearGradient>
+    <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#ff416f"/><stop offset="1" stop-color="#ff8d65"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#08050b" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="476" cy="157" r="155" fill="#ff416f" opacity=".09"/>
+  <rect x="28" y="24" width="544" height="352" rx="18" fill="#15141c" stroke="#403342" filter="url(#shadow)"/>
+  <path d="M28 42a18 18 0 0 1 18-18h508a18 18 0 0 1 18 18v30H28z" fill="#201c27"/>
+  <circle cx="49" cy="47" r="5" fill="#ff6b78"/><circle cx="67" cy="47" r="5" fill="#ffc45c"/><circle cx="85" cy="47" r="5" fill="#54d6a5"/>
+  <text x="111" y="52" fill="#ff718e" font-family="Arial,sans-serif" font-size="12" font-weight="700">SALI Q.</text>
+  <text x="372" y="52" fill="#c6bdc9" font-family="Arial,sans-serif" font-size="9">ABOUT</text>
+  <text x="423" y="52" fill="#c6bdc9" font-family="Arial,sans-serif" font-size="9">PROJECTS</text>
+  <text x="490" y="52" fill="#c6bdc9" font-family="Arial,sans-serif" font-size="9">CONTACT</text>
+  <text x="64" y="128" fill="#ff8aa2" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">COMPUTER SCIENCE STUDENT</text>
+  <text x="64" y="168" fill="#f8f4f7" font-family="Arial,sans-serif" font-size="31" font-weight="700">Building for</text>
+  <text x="64" y="205" fill="#f8f4f7" font-family="Arial,sans-serif" font-size="31" font-weight="700">the <tspan fill="#ff6685">next web.</tspan></text>
+  <text x="64" y="232" fill="#b9aebb" font-family="Arial,sans-serif" font-size="11">I design and develop responsive web experiences</text>
+  <text x="64" y="249" fill="#b9aebb" font-family="Arial,sans-serif" font-size="11">with React, Next.js, JavaScript, HTML and CSS.</text>
+  <rect x="64" y="270" width="111" height="34" rx="8" fill="url(#accent)"/>
+  <text x="81" y="291" fill="#ffffff" font-family="Arial,sans-serif" font-size="9" font-weight="700">EXPLORE WORK</text>
+  <text x="194" y="291" fill="#e2d8e3" font-family="Arial,sans-serif" font-size="9">GitHub ↗</text>
+  <rect x="391" y="106" width="136" height="167" rx="17" fill="#27202e" stroke="#4a394e"/>
+  <circle cx="459" cy="169" r="43" fill="#36283f"/>
+  <circle cx="459" cy="169" r="37" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <text x="437" y="179" fill="#fff1f4" font-family="Arial,sans-serif" font-size="24" font-weight="700">SN</text>
+  <text x="411" y="236" fill="#f8f4f7" font-family="Arial,sans-serif" font-size="12" font-weight="700">Saliq Naqash</text>
+  <text x="417" y="253" fill="#b9aebb" font-family="Arial,sans-serif" font-size="9">Developer · Kashmir</text>
+  <path d="M64 324h463" stroke="#3b303e"/>
+  <text x="64" y="347" fill="#8e7e91" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.1">SELECTED WORK</text>
+  <rect x="175" y="332" width="102" height="24" rx="6" fill="#29202e"/>
+  <circle cx="190" cy="344" r="3" fill="#a88cff"/>
+  <text x="200" y="347" fill="#e4dae7" font-family="Arial,sans-serif" font-size="8">Parwun AI</text>
+  <rect x="286" y="332" width="111" height="24" rx="6" fill="#29202e"/>
+  <circle cx="301" cy="344" r="3" fill="#69d6a0"/>
+  <text x="311" y="347" fill="#e4dae7" font-family="Arial,sans-serif" font-size="8">GitHub Finder</text>
+  <rect x="406" y="332" width="121" height="24" rx="6" fill="#29202e"/>
+  <circle cx="421" cy="344" r="3" fill="#71cbe0"/>
+  <text x="431" y="347" fill="#e4dae7" font-family="Arial,sans-serif" font-size="8">Banking System</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Banking management desktop application concept</title>
+  <desc id="desc">A Java desktop banking system interface with account management, customer records, and transaction history.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101c2b"/><stop offset="1" stop-color="#172b3b"/></linearGradient>
+    <linearGradient id="teal" x2="1"><stop stop-color="#38c9a4"/><stop offset="1" stop-color="#7fe0bf"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#07111b" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="560" cy="45" r="132" fill="#43c6a0" opacity=".08"/>
+  <rect x="28" y="24" width="544" height="352" rx="18" fill="#111b27" stroke="#344655" filter="url(#shadow)"/>
+  <path d="M28 42a18 18 0 0 1 18-18h508a18 18 0 0 1 18 18v30H28z" fill="#1c2a37"/>
+  <circle cx="49" cy="47" r="5" fill="#ff6b78"/><circle cx="67" cy="47" r="5" fill="#ffc45c"/><circle cx="85" cy="47" r="5" fill="#54d6a5"/>
+  <text x="111" y="52" fill="#e9f3f5" font-family="Arial,sans-serif" font-size="11" font-weight="700">BANKING MANAGEMENT SYSTEM</text>
+  <rect x="28" y="72" width="120" height="304" fill="#172431"/>
+  <rect x="42" y="94" width="92" height="31" rx="8" fill="#234439"/>
+  <rect x="54" y="105" width="10" height="10" rx="2" fill="url(#teal)"/>
+  <text x="71" y="116" fill="#eafff6" font-family="Arial,sans-serif" font-size="9" font-weight="700">Dashboard</text>
+  <circle cx="59" cy="153" r="5" fill="#708391"/><text x="72" y="157" fill="#a8b8c2" font-family="Arial,sans-serif" font-size="9">Accounts</text>
+  <circle cx="59" cy="185" r="5" fill="#708391"/><text x="72" y="189" fill="#a8b8c2" font-family="Arial,sans-serif" font-size="9">Customers</text>
+  <circle cx="59" cy="217" r="5" fill="#708391"/><text x="72" y="221" fill="#a8b8c2" font-family="Arial,sans-serif" font-size="9">Transactions</text>
+  <text x="170" y="104" fill="#8ea3b1" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">OVERVIEW</text>
+  <text x="170" y="128" fill="#eff6f8" font-family="Arial,sans-serif" font-size="19" font-weight="700">Account management</text>
+  <text x="170" y="147" fill="#93a7b3" font-family="Arial,sans-serif" font-size="9">Manage customer accounts and transaction records.</text>
+  <rect x="170" y="163" width="246" height="78" rx="11" fill="#1b2c37" stroke="#314852"/>
+  <text x="187" y="185" fill="#98aab5" font-family="Arial,sans-serif" font-size="9">CUSTOMER ACCOUNTS</text>
+  <text x="187" y="216" fill="#f0f7f8" font-family="Arial,sans-serif" font-size="25" font-weight="700">Account records</text>
+  <rect x="429" y="163" width="125" height="78" rx="11" fill="#203c37" stroke="#366556"/>
+  <text x="444" y="185" fill="#a5c9bc" font-family="Arial,sans-serif" font-size="8">DATABASE</text>
+  <text x="444" y="208" fill="#e5fff4" font-family="Arial,sans-serif" font-size="13" font-weight="700">MySQL</text>
+  <text x="444" y="225" fill="#80d9b8" font-family="Arial,sans-serif" font-size="8">CONNECTED</text>
+  <text x="170" y="267" fill="#edf4f6" font-family="Arial,sans-serif" font-size="11" font-weight="700">Recent transactions</text>
+  <rect x="170" y="279" width="384" height="25" rx="5" fill="#243744"/>
+  <text x="184" y="295" fill="#9fb1bb" font-family="Arial,sans-serif" font-size="8" font-weight="700">ACCOUNT</text>
+  <text x="298" y="295" fill="#9fb1bb" font-family="Arial,sans-serif" font-size="8" font-weight="700">TYPE</text>
+  <text x="390" y="295" fill="#9fb1bb" font-family="Arial,sans-serif" font-size="8" font-weight="700">STATUS</text>
+  <rect x="170" y="309" width="384" height="25" rx="5" fill="#172530"/>
+  <text x="184" y="325" fill="#d8e3e7" font-family="Arial,sans-serif" font-size="8">•••• 4821</text>
+  <text x="298" y="325" fill="#b7c8ce" font-family="Arial,sans-serif" font-size="8">Savings</text>
+  <circle cx="397" cy="321" r="3" fill="#62d7ab"/><text x="406" y="325" fill="#83d9b8" font-family="Arial,sans-serif" font-size="8">Active</text>
+  <rect x="170" y="339" width="384" height="25" rx="5" fill="#172530"/>
+  <text x="184" y="355" fill="#d8e3e7" font-family="Arial,sans-serif" font-size="8">•••• 1904</text>
+  <text x="298" y="355" fill="#b7c8ce" font-family="Arial,sans-serif" font-size="8">Checking</text>
+  <circle cx="397" cy="351" r="3" fill="#62d7ab"/><text x="406" y="355" fill="#83d9b8" font-family="Arial,sans-serif" font-size="8">Active</text>
+</svg>
