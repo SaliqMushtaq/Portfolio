@@ -1,5 +1,70 @@
-const DEFAULT_RECIPIENT = "mushtaqsaliq@gmail.com";
+const DEFAULT_RECIPIENT = "mushtaqsaliq9@gmail.com";
 const DEFAULT_SENDER = "Portfolio Contact <onboarding@resend.dev>";
+const RESEND_URL = "https://api.resend.com/emails";
+
+async function sendEmail({ apiKey, name, email, message }) {
+  let response;
+  try {
+    response = await fetch(RESEND_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_SENDER,
+        to: [process.env.CONTACT_EMAIL || DEFAULT_RECIPIENT],
+        reply_to: email,
+        subject: `Portfolio contact from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`
+      })
+    });
+  } catch (error) {
+    console.error("Contact email provider request failed:", error instanceof Error ? error.message : "Unknown error");
+    return false;
+  }
+
+  if (!response.ok) {
+    console.error("Contact email provider rejected the request with status:", response.status);
+    return false;
+  }
+
+  return true;
+}
+
+async function saveToGoogleSheet({ url, secret, name, email, message }) {
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret, name, email, message })
+    });
+  } catch (error) {
+    console.error("Google Sheets contact request failed:", error instanceof Error ? error.message : "Unknown error");
+    return false;
+  }
+
+  if (!response.ok) {
+    console.error("Google Sheets endpoint rejected the request with status:", response.status);
+    return false;
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    console.error("Google Sheets endpoint returned an invalid response.");
+    return false;
+  }
+
+  if (!result || result.success !== true) {
+    console.error("Google Sheets endpoint did not confirm the save.");
+    return false;
+  }
+
+  return true;
+}
 
 function respond(res, status, body) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -39,35 +104,31 @@ module.exports = async function handler(req, res) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const sheetUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const webhookSecret = process.env.CONTACT_WEBHOOK_SECRET;
+  const emailConfigured = Boolean(apiKey);
+  const sheetConfigured = Boolean(sheetUrl && webhookSecret);
+
+  if (!emailConfigured && !sheetConfigured) {
     return respond(res, 503, { success: false, error: "The contact form is not configured yet. Please email me directly." });
   }
 
-  let providerResponse;
-  try {
-    providerResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_SENDER,
-        to: [process.env.CONTACT_EMAIL || DEFAULT_RECIPIENT],
-        reply_to: email,
-        subject: `Portfolio contact from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`
-      })
-    });
-  } catch (error) {
-    console.error("Contact email provider request failed:", error instanceof Error ? error.message : "Unknown error");
-    return respond(res, 502, { success: false, error: "Email delivery is temporarily unavailable. Please try again later." });
+  const [emailSent, sheetSaved] = await Promise.all([
+    emailConfigured ? sendEmail({ apiKey, name, email, message }) : false,
+    sheetConfigured ? saveToGoogleSheet({ url: sheetUrl, secret: webhookSecret, name, email, message }) : false
+  ]);
+
+  if (emailSent && sheetSaved) {
+    return respond(res, 200, { success: true, message: "Message sent by email and saved to Google Sheets." });
   }
 
-  if (!providerResponse.ok) {
-    console.error("Contact email provider rejected the request with status:", providerResponse.status);
-    return respond(res, 502, { success: false, error: "Email delivery failed. Please try again later or email me directly." });
+  if (sheetSaved) {
+    return respond(res, 200, { success: true, message: "Message saved to Google Sheets, but email delivery failed." });
   }
 
-  return respond(res, 200, { success: true });
+  if (emailSent) {
+    return respond(res, 200, { success: true, message: "Email sent, but the message could not be saved to Google Sheets." });
+  }
+
+  return respond(res, 502, { success: false, error: "The message could not be delivered. Please try again or email me directly." });
 };
