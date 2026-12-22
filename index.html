@@ -27,6 +27,9 @@
         <h1>Hi, I'm <span>Saliq Naqash</span><br />from Kashmir</h1>
         <p>Srinagar, Jammu &amp; Kashmir, India</p>
       </div>
+      <a class="scroll-indicator" href="#about" aria-label="Scroll to About section">
+        <span class="scroll-chevron" aria-hidden="true"></span>
+      </a>
     </div>
   </div>
 
@@ -249,20 +252,51 @@
   </script>
   <script src="https://unpkg.com/scrollreveal"></script>
 <script>
-  // Initialize ScrollReveal
-  ScrollReveal({
-    distance: '60px',
-    duration: 1000,
-    delay: 200,
-    reset: false
-  });
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && typeof ScrollReveal === "function") {
+      const reveal = ScrollReveal({
+        distance: "42px",
+        duration: 850,
+        delay: 100,
+        reset: false,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+      });
 
-  ScrollReveal().reveal('.header-text', { origin: 'top' });
-  ScrollReveal().reveal('.about-col-1', { origin: 'left' });
-  ScrollReveal().reveal('.about-col-2', { origin: 'right' });
-  ScrollReveal().reveal('.services-list div', { interval: 200, origin: 'bottom' });
-  ScrollReveal().reveal('.work', { interval: 200, origin: 'bottom' });
-  ScrollReveal().reveal('.contact-left, .contact-right', { origin: 'bottom' });
+      reveal.reveal(".about-col-1", { origin: "left" });
+      reveal.reveal(".about-col-2", { origin: "right", delay: 180 });
+      reveal.reveal("#services .sub-title, #portfolio .sub-title", { origin: "bottom", distance: "24px" });
+      reveal.reveal(".tab-titles", { origin: "bottom", delay: 120 });
+      reveal.reveal(".services-list > div", { origin: "bottom", interval: 140 });
+      reveal.reveal(".work", { origin: "bottom", interval: 110 });
+      reveal.reveal("#contact h1", { origin: "bottom" });
+      reveal.reveal(".contact-left, .contact-right", { origin: "bottom", interval: 140 });
+    }
+</script>
+<div class="cursor-trail" aria-hidden="true"></div>
+<script>
+  const cursorTrail = document.querySelector(".cursor-trail");
+  const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (cursorTrail && supportsFinePointer && !prefersReducedMotion) {
+    let lastTrailAt = 0;
+    let trailIndex = 0;
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+
+      const now = performance.now();
+      if (now - lastTrailAt < 32) return;
+      lastTrailAt = now;
+
+      const particle = document.createElement("span");
+      particle.className = "cursor-tail-dot";
+      particle.style.left = `${event.clientX}px`;
+      particle.style.top = `${event.clientY}px`;
+      particle.style.setProperty("--tail-size", `${4 + (trailIndex++ % 3) * 2}px`);
+      cursorTrail.appendChild(particle);
+      particle.addEventListener("animationend", () => particle.remove(), { once: true });
+    }, { passive: true });
+  }
 </script>
 
 </body>
