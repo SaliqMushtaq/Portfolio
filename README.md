@@ -1,5 +1,9 @@
 # Portfolio
 
+## Resume
+
+The portfolio's **Download My Resume** button links to [`images/my-cv.pdf`](./images/my-cv.pdf) and downloads it as `AI_Engineering-resume.pdf`. The resume lists `mushtaqsaliq9@gmail.com` as the contact email.
+
 ## Contact form delivery
 
 The Vercel serverless endpoint in `api/contact.js` sends each valid submission to both Resend and Google Sheets. If one destination succeeds and the other fails, the form reports which one received the message.
